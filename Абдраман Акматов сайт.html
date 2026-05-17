@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>№9 Орто Мектеп — Абдраман Акматов</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+:root {
+  --black:#060810;
+  --navy-dark:#0a0f1e;
+  --navy:#0d1530;
+  --blue-mid:#2260d9;
+  --blue-light:#3b82f6;
+  --blue-glow:#4f9cff;
+  --white:#fff;
+  --white-80:rgba(255,255,255,.8);
+  --white-50:rgba(255,255,255,.5);
+  --white-20:rgba(255,255,255,.2);
+  --white-08:rgba(255,255,255,.08);
+  --white-04:rgba(255,255,255,.04);
+  --radius-sm:8px;
+  --radius-md:16px;
+  --radius-lg:24px;
+  --radius-xl:36px;
+  --transition:.45s cubic-bezier(.16,1,.3,1);
+  --transition-fast:.25s ease;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  background:var(--black);
+  color:var(--white);
+  font-family:'DM Sans',sans-serif;
+  overflow-x:hidden;
+  line-height:1.7;
+}
+
+img{
+  max-width:100%;
+  display:block;
+}
+
+a{
+  text-decoration:none;
+  color:inherit;
+}
+
+ul{
+  list-style:none;
+}
+
+.container{
+  max-width:1200px;
+  margin:auto;
+  padding:0 24px;
+}
+
+.section{
+  padding:110px 0;
+}
+
+.gradient-text{
+  background:linear-gradient(135deg,var(--blue-light),var(--blue-glow));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.section-label{
+  display:inline-block;
+  padding:6px 16px;
+  border-radius:999px;
+  background:rgba(59,130,246,.12);
+  border:1px solid rgba(59,130,246,.25);
+  color:var(--blue-light);
+  margin-bottom:20px;
+  font-size:.75rem;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+}
+
+.section-title{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(2rem,4vw,3.2rem);
+  font-weight:800;
+  margin-bottom:20px;
+}
+
+.section-desc{
+  max-width:650px;
+  color:var(--white-50);
+  margin-bottom:60px;
+}
+
+
+.navbar{
+  position:fixed;
+  top:0;
+  left:0;
+  right:0;
+  z-index:1000;
+  padding:20px 0;
+  transition:.3s;
+}
+
+.navbar.scrolled{
+  background:rgba(6,8,16,.85);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--white-08);
+  padding:14px 0;
+}
+
+.nav-inner{
+  max-width:1200px;
+  margin:auto;
+  padding:0 24px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.nav-logo{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.logo-badge{
+  background:linear-gradient(135deg,var(--blue-mid),var(--blue-light));
+  padding:6px 12px;
+  border-radius:var(--radius-sm);
+  font-weight:800;
+  font-family:'Syne',sans-serif;
+}
+
+.logo-text{
+  font-family:'Syne',sans-serif;
+  font-weight:700;
+}
+
+.nav-links{
+  display:flex;
+  gap:32px;
+}
+
+.nav-links a{
+  position:relative;
+  color:var(--white-80);
+}
+
+.nav-links a::after{
+  content:'';
+  position:absolute;
+  left:0;
+  bottom:-4px;
+  width:0;
+  height:2px;
+  background:var(--blue-light);
+  transition:.3s;
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after{
+  width:100%;
+}
+
+.burger{
+  display:none;
+  flex-direction:column;
+  gap:5px;
+  background:none;
+  border:none;
+  cursor:pointer;
+}
+
+.burger span{
+  width:26px;
+  height:2px;
+  background:#fff;
+}
+
+
+.hero{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  position:relative;
+  overflow:hidden;
+}
+
+.hero-bg{
+  position:absolute;
+  inset:0;
+  background:
+  radial-gradient(circle at top, rgba(26,77,181,.35), transparent 50%),
+  radial-gradient(circle at bottom right, rgba(59,130,246,.2), transparent 40%),
+  var(--black);
+}
+
+.hero-grid{
+  position:absolute;
+  inset:0;
+  background-image:
+  linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+  linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+  background-size:60px 60px;
+}
+
+.orb{
+  position:absolute;
+  border-radius:50%;
+  filter:blur(80px);
+}
+
+.orb-1{
+  width:600px;
+  height:600px;
+  background:rgba(26,77,181,.2);
+  top:-200px;
+  left:-100px;
+}
+
+.orb-2{
+  width:400px;
+  height:400px;
+  background:rgba(59,130,246,.12);
+  right:-100px;
+  top:40%;
+}
+
+.orb-3{
+  width:300px;
+  height:300px;
+  background:rgba(14,42,110,.25);
+  bottom:-50px;
+  left:30%;
+}
+
+.hero-content{
+  position:relative;
+  z-index:2;
+  max-width:1200px;
+  margin:auto;
+  padding:120px 24px 0;
+}
+
+.hero-badge{
+  display:inline-block;
+  padding:8px 20px;
+  border-radius:999px;
+  border:1px solid rgba(59,130,246,.2);
+  background:rgba(59,130,246,.1);
+  color:var(--blue-light);
+  margin-bottom:30px;
+}
+
+.hero-title{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(3rem,7vw,5.5rem);
+  line-height:1.05;
+  margin-bottom:28px;
+}
+
+.hero-sub{
+  max-width:550px;
+  color:var(--white-50);
+  margin-bottom:40px;
+}
+
+.hero-btns{
+  display:flex;
+  gap:16px;
+  flex-wrap:wrap;
+  margin-bottom:60px;
+}
+
+.btn{
+  padding:14px 32px;
+  border-radius:var(--radius-md);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  transition:.3s;
+  position:relative;
+  overflow:hidden;
+}
+
+.btn-primary{
+  background:linear-gradient(135deg,var(--blue-mid),var(--blue-light));
+}
+
+.btn-outline{
+  border:1px solid var(--white-20);
+  background:var(--white-08);
+}
+
+.btn:hover{
+  transform:translateY(-2px);
+}
+
+.hero-stats{
+  display:flex;
+  gap:40px;
+  align-items:center;
+}
+
+.hstat span{
+  font-family:'Syne',sans-serif;
+  font-size:2rem;
+  font-weight:800;
+}
+
+.hstat p{
+  color:var(--white-50);
+  font-size:.85rem;
+}
+
+.hstat-divider{
+  width:1px;
+  height:40px;
+  background:var(--white-20);
+}
+
+
+.about{
+  background:var(--navy-dark);
+}
+
+.about-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:24px;
+}
+
+.about-card{
+  background:var(--white-04);
+  border:1px solid var(--white-08);
+  padding:36px 28px;
+  border-radius:var(--radius-lg);
+  transition:.4s;
+}
+
+.about-card:hover{
+  transform:translateY(-8px);
+  border-color:rgba(59,130,246,.3);
+}
+
+.about-icon{
+  font-size:2rem;
+  margin-bottom:16px;
+}
+
+
+.teachers-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:28px;
+}
+
+.teacher-card{
+  background:var(--white-04);
+  border:1px solid var(--white-08);
+  border-radius:var(--radius-lg);
+  overflow:hidden;
+  transition:.4s;
+}
+
+.teacher-card:hover{
+  transform:translateY(-10px);
+}
+
+.teacher-img-wrap{
+  height:230px;
+  overflow:hidden;
+}
+
+.teacher-img-wrap img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:.5s;
+}
+
+.teacher-card:hover img{
+  transform:scale(1.08);
+}
+
+.teacher-info{
+  padding:24px;
+}
+
+.teacher-subject{
+  display:inline-block;
+  margin:8px 0 12px;
+  padding:4px 12px;
+  border-radius:999px;
+  background:rgba(59,130,246,.12);
+  color:var(--blue-light);
+  font-size:.8rem;
+}
+
+
+.news{
+  background:var(--navy-dark);
+}
+
+.news-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+  gap:28px;
+}
+
+.news-card{
+  background:var(--white-04);
+  border:1px solid var(--white-08);
+  border-radius:var(--radius-lg);
+  overflow:hidden;
+  transition:.4s;
+}
+
+.news-card:hover{
+  transform:translateY(-8px);
+}
+
+.news-img-wrap{
+  height:200px;
+  position:relative;
+  overflow:hidden;
+}
+
+.news-img-wrap img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.news-date{
+  position:absolute;
+  bottom:14px;
+  left:14px;
+  padding:5px 12px;
+  border-radius:999px;
+  background:rgba(0,0,0,.7);
+  color:var(--blue-light);
+  font-size:.75rem;
+}
+
+.news-body{
+  padding:24px;
+}
+
+
+.gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+  gap:20px;
+}
+
+.gallery-item{
+  position:relative;
+  overflow:hidden;
+  border-radius:var(--radius-md);
+  aspect-ratio:4/3;
+  cursor:pointer;
+}
+
+.gallery-item img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:.5s;
+}
+
+.gallery-item:hover img{
+  transform:scale(1.08);
+}
+
+.gallery-overlay{
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,.5);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  opacity:0;
+  transition:.3s;
+}
+
+.gallery-item:hover .gallery-overlay{
+  opacity:1;
+}
+
+.gallery-overlay span{
+  font-size:3rem;
+}
+
+
+.contact{
+  background:var(--navy-dark);
+}
+
+.contact-grid{
+  display:grid;
+  grid-template-columns:1fr 1.2fr;
+  gap:60px;
+}
+
+.contact-form{
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+}
+
+.form-group{
+  position:relative;
+}
+
+.form-group input,
+.form-group textarea{
+  width:100%;
+  background:var(--white-04);
+  border:1px solid var(--white-08);
+  border-radius:var(--radius-md);
+  padding:18px 20px 10px;
+  color:#fff;
+  outline:none;
+}
+
+.form-group label{
+  position:absolute;
+  top:16px;
+  left:20px;
+  color:var(--white-50);
+  transition:.3s;
+  pointer-events:none;
+}
+
+.form-group input:focus + label,
+.form-group input:not(:placeholder-shown)+label,
+.form-group textarea:focus + label,
+.form-group textarea:not(:placeholder-shown)+label{
+  top:6px;
+  font-size:.72rem;
+  color:var(--blue-light);
+}
+
+.form-submit{
+  border:none;
+}
+
+.form-success{
+  display:none;
+  padding:14px 18px;
+  border-radius:var(--radius-sm);
+  background:rgba(74,222,128,.08);
+  border:1px solid rgba(74,222,128,.2);
+  color:#4ade80;
+}
+
+.form-success.visible{
+  display:block;
+}
+
+
+.footer{
+  border-top:1px solid var(--white-08);
+  padding:40px 0;
+}
+
+.footer-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:20px;
+  margin-bottom:20px;
+}
+
+.footer-bottom{
+  border-top:1px solid var(--white-08);
+  padding-top:20px;
+  color:var(--white-50);
+}
+
+/* ANIMATIONS */
+
+.fade-up,
+.reveal{
+  opacity:0;
+  transform:translateY(40px);
+  transition:.7s;
+}
+
+.visible{
+  opacity:1;
+  transform:translateY(0);
+}
+
+
+@media(max-width:768px){
+
+  .burger{
+    display:flex;
+  }
+
+  .nav-links{
+    position:fixed;
+    top:0;
+    right:0;
+    width:280px;
+    height:100vh;
+    background:var(--navy-dark);
+    flex-direction:column;
+    justify-content:center;
+    padding:40px;
+    transform:translateX(100%);
+    transition:.4s;
+  }
+
+  .nav-links.open{
+    transform:translateX(0);
+  }
+
+  .gallery-grid{
+    grid-template-columns:1fr 1fr;
+  }
+
+  .contact-grid{
+    grid-template-columns:1fr;
+  }
+
+  .hero-stats{
+    flex-wrap:wrap;
+  }
+}
+
+@media(max-width:480px){
+
+  .gallery-grid{
+    grid-template-columns:1fr;
+  }
+
+  .hero-btns{
+    flex-direction:column;
+  }
+}
+  </style>
+</head>
+
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <span class="logo-badge">№9</span>
+      <span class="logo-text">Акматов Мектеп</span>
+    </a>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">Биз жөнүндө</a></li>
+      <li><a href="#teachers">Мугалимдер</a></li>
+      <li><a href="#news">Жаңылыктар</a></li>
+      <li><a href="#gallery">Галерея</a></li>
+      <li><a href="#contact">Байланыш</a></li>
+    </ul>
+
+    <button class="burger" id="burger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg">
+    <div class="hero-grid"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-badge fade-up">Чүй • 1965-жылдан бери</div>
+
+    <h1 class="hero-title fade-up">
+      Абдраман Акматов <br>
+      <span class="gradient-text">атындагы №9</span><br>
+      Орто Мектеп
+    </h1>
+
+    <p class="hero-sub fade-up">
+      Билим — келечектин ачкычы. Биз ар бир окуучунун өнүгүүсүнө жана ийгилигине умтулабыз.
+    </p>
+
+    <div class="hero-btns fade-up">
+      <a href="#about" class="btn btn-primary">Биз жөнүндө</a>
+      <a href="#contact" class="btn btn-outline">Байланыш</a>
+    </div>
+
+    <div class="hero-stats fade-up">
+      <div class="hstat"><span>1280+</span><p>Окуучу</p></div>
+      <div class="hstat-divider"></div>
+      <div class="hstat"><span>72</span><p>Мугалим</p></div>
+      <div class="hstat-divider"></div>
+      <div class="hstat"><span>158</span><p>Олимпиада жеңиш</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="about section" id="about">
+  <div class="container">
+    <div class="section-label reveal">Биз жөнүндө</div>
+    <h2 class="section-title reveal">Мектептин <span class="gradient-text">тарыхы</span></h2>
+    <div class="about-grid">
+      <div class="about-card reveal"><div class="about-icon">🎯</div><h3>Миссия</h3><p>Ар бир окуучуну заманбап дүйнөгө даярдоо.</p></div>
+      <div class="about-card reveal"><div class="about-icon">🏆</div><h3>Жетишкендиктер</h3><p>158 олимпиада жеңиши, мыкты мугалимдер.</p></div>
+      <div class="about-card reveal"><div class="about-icon">🌟</div><h3>Артыкчылыктар</h3><p>Заманбап лабораториялар, спорт зал, IT класстар.</p></div>
+      <div class="about-card reveal"><div class="about-icon">📚</div><h3>Окуу программа</h3><p>Кыргыз, орус, англис тилдеринде билим.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="teachers section" id="teachers">
+  <div class="container">
+    <div class="section-label reveal">Педагогдор</div>
+    <h2 class="section-title reveal">Биздин <span class="gradient-text">мугалимдер</span> (15)</h2>
+    <div class="teachers-grid" id="teachersGrid"></div>
+  </div>
+</section>
+
+<section class="news section" id="news">
+  <div class="container">
+    <div class="section-label reveal">Жаңылыктар</div>
+    <h2 class="section-title reveal">Акыркы <span class="gradient-text">окуялар</span></h2>
+    <div class="news-grid" id="newsGrid"></div>
+  </div>
+</section>
+
+<section class="gallery section" id="gallery">
+  <div class="container">
+    <div class="section-label reveal">Сүрөттөр</div>
+    <h2 class="section-title reveal">Мектеп <span class="gradient-text">галереясы</span> (10 сүрөт)</h2>
+    <div class="gallery-grid" id="galleryGrid"></div>
+  </div>
+</section>
+
+<section class="contact section" id="contact">
+  <div class="container">
+    <div class="section-label reveal">Байланыш</div>
+    <h2 class="section-title reveal">Биз менен <span class="gradient-text">байланышыңыз</span></h2>
+    <div class="contact-grid">
+      <div><p style="color:rgba(255,255,255,.6)"><strong>Дареги:</strong> Чүй облусу, Кант шаары, Гагарин көчөсү 12<br><br><strong>Тел:</strong> +996 (312) 56-33-22<br><br><strong>Email:</strong> school9@akmatova.edu.kg</p></div>
+      <form class="contact-form" id="contactForm">
+        <div class="form-group"><input type="text" id="fname" placeholder=" " required><label>Атыңыз</label></div>
+        <div class="form-group"><input type="email" id="femail" placeholder=" " required><label>Email</label></div>
+        <div class="form-group"><textarea id="fmsg" rows="4" placeholder=" " required></textarea><label>Билдирүү</label></div>
+        <button type="submit" class="btn btn-primary form-submit">Жөнөтүү</button>
+        <div class="form-success" id="formSuccess">✅ Билдирүү жөнөтүлдү!</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="nav-logo"><span class="logo-badge">№9</span><span class="logo-text">Акматов Мектеп</span></div>
+      <p>Билим — жарык.</p>
+    </div>
+    <div class="footer-bottom">© 2025 Абдраман Акматов атындагы №9 орто мектеп</div>
+  </div>
+</footer>
+
+<script>
+// 15 мугалим (интернеттен фото)
+const teachers = [
+  {name:"Исмаилов Бакыт",subject:"Математика",img:"https://randomuser.me/api/portraits/men/32.jpg"},
+  {name:"Токтобекова Айчүрөк",subject:"Кыргыз тили",img:"https://randomuser.me/api/portraits/women/68.jpg"},
+  {name:"Мамбетов Эрнис",subject:"Тарых",img:"https://randomuser.me/api/portraits/men/45.jpg"},
+  {name:"Жумабекова Айдана",subject:"Информатика",img:"https://randomuser.me/api/portraits/women/90.jpg"},
+  {name:"Асанова Нуриза",subject:"Химия",img:"https://randomuser.me/api/portraits/women/33.jpg"},
+  {name:"Рыскулов Тимур",subject:"Дене тарбия",img:"https://randomuser.me/api/portraits/men/76.jpg"},
+  {name:"Кожомкулова Айгерим",subject:"Биология",img:"https://randomuser.me/api/portraits/women/44.jpg"},
+  {name:"Шаршеналиев Нурсултан",subject:"Физика",img:"https://randomuser.me/api/portraits/men/22.jpg"},
+  {name:"Сагынбекова Мээрим",subject:"Англис тили",img:"https://randomuser.me/api/portraits/women/55.jpg"},
+  {name:"Абдырахманов Азамат",subject:"География",img:"https://randomuser.me/api/portraits/men/62.jpg"},
+  {name:"Турсуналиева Жибек",subject:"Адабият",img:"https://randomuser.me/api/portraits/women/77.jpg"},
+  {name:"Мусаев Адилет",subject:"Музыка",img:"https://randomuser.me/api/portraits/men/41.jpg"},
+  {name:"Касымова Бактыгүл",subject:"Сүрөт",img:"https://randomuser.me/api/portraits/women/88.jpg"},
+  {name:"Исаков Элдар",subject:"Технология",img:"https://randomuser.me/api/portraits/men/15.jpg"},
+  {name:"Жээнбекова Чолпон",subject:"Башталгыч класстар",img:"https://randomuser.me/api/portraits/women/99.jpg"}
+];
+
+const teachersGrid = document.getElementById('teachersGrid');
+teachers.forEach(t => {
+  teachersGrid.innerHTML += `
+    <div class="teacher-card reveal">
+      <div class="teacher-img-wrap"><img src="${t.img}" alt="${t.name}" onerror="this.src='https://via.placeholder.com/300x230?text=Teacher'"></div>
+      <div class="teacher-info"><h3>${t.name}</h3><span class="teacher-subject">${t.subject}</span><p>⭐ мыкты педагог</p></div>
+    </div>
+  `;
+});
+
+const newsList = [
+  {title:"Олимпиада жеңиши",date:"25-май 2025",desc:"5 алтын, 3 күмүш медаль утулду!",img:"https://images.pexels.com/photos/7092528/pexels-photo-7092528.jpeg?w=400"},
+  {title:"STEAM фестивалы",date:"10-апрель 2025",desc:"Робототехника көргөзмөсү өттү",img:"https://images.pexels.com/photos/5427890/pexels-photo-5427890.jpeg?w=400"},
+  {title:"Нооруз майрамы",date:"21-март 2025",desc:"Улуттук кийимдер, күжүмөй, топу көтөрүү",img:"https://images.pexels.com/photos/5212345/pexels-photo-5212345.jpeg?w=400"},
+  {title:"Акматова окуулары",date:"5-февраль 2025",desc:"Адабий конкурстун жеңүүчүлөрү",img:"https://images.pexels.com/photos/8192502/pexels-photo-8192502.jpeg?w=400"}
+];
+const newsGrid = document.getElementById('newsGrid');
+newsList.forEach(n => {
+  newsGrid.innerHTML += `
+    <div class="news-card reveal">
+      <div class="news-img-wrap"><img src="${n.img}" alt="${n.title}"><div class="news-date">${n.date}</div></div>
+      <div class="news-body"><h3>${n.title}</h3><p>${n.desc}</p></div>
+    </div>
+  `;
+});
+
+// 10 сүрөт галерея
+const galleryImages = [
+  "https://images.pexels.com/photos/5212345/pexels-photo-5212345.jpeg?w=300",
+  "https://images.pexels.com/photos/5212696/pexels-photo-5212696.jpeg?w=300",
+  "https://images.pexels.com/photos/7092528/pexels-photo-7092528.jpeg?w=300",
+  "https://images.pexels.com/photos/5427890/pexels-photo-5427890.jpeg?w=300",
+  "https://images.pexels.com/photos/8192502/pexels-photo-8192502.jpeg?w=300",
+  "https://images.pexels.com/photos/5212348/pexels-photo-5212348.jpeg?w=300",
+  "https://images.pexels.com/photos/7092526/pexels-photo-7092526.jpeg?w=300",
+  "https://images.pexels.com/photos/5427894/pexels-photo-5427894.jpeg?w=300",
+  "https://images.pexels.com/photos/5212349/pexels-photo-5212349.jpeg?w=300",
+  "https://images.pexels.com/photos/8192505/pexels-photo-8192505.jpeg?w=300"
+];
+const galleryGrid = document.getElementById('galleryGrid');
+galleryImages.forEach(src => {
+  galleryGrid.innerHTML += `
+    <div class="gallery-item reveal">
+      <img src="${src}" alt="school">
+      <div class="gallery-overlay"><span>🔍</span></div>
+    </div>
+  `;
+});
+
+// галерея клик - модал (жөнөкөй)
+document.querySelectorAll('.gallery-item').forEach(item => {
+  item.addEventListener('click', function() {
+    const imgSrc = this.querySelector('img').src;
+    const modal = document.createElement('div');
+    modal.style.position = 'fixed';
+    modal.style.top = '0';
+    modal.style.left = '0';
+    modal.style.width = '100%';
+    modal.style.height = '100%';
+    modal.style.backgroundColor = 'rgba(0,0,0,0.95)';
+    modal.style.zIndex = '2000';
+    modal.style.display = 'flex';
+    modal.style.alignItems = 'center';
+    modal.style.justifyContent = 'center';
+    modal.style.cursor = 'pointer';
+    modal.innerHTML = `<img src="${imgSrc}" style="max-width:90%; max-height:90%; border-radius:20px;"><span style="position:absolute; top:30px; right:40px; font-size:40px; color:white;">✕</span>`;
+    modal.onclick = () => modal.remove();
+    document.body.appendChild(modal);
+  });
+});
+
+// navbar эффект
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll',()=> navbar.classList.toggle('scrolled', window.scrollY>60));
+
+// бургер меню
+const burger = document.getElementById('burger');
+const navLinks = document.getElementById('navLinks');
+burger.addEventListener('click',()=> navLinks.classList.toggle('open'));
+
+// скролл анимация
+window.addEventListener('load',()=>{
+  document.querySelectorAll('.fade-up').forEach(el=> setTimeout(()=> el.classList.add('visible'), 100));
+});
+const observer = new IntersectionObserver(entries=> entries.forEach(e=> e.isIntersecting && e.target.classList.add('visible')),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=> observer.observe(el));
+
+// форма жөнөтүү
+const form = document.getElementById('contactForm');
+const success = document.getElementById('formSuccess');
+form.addEventListener('submit', e=>{
+  e.preventDefault();
+  const btn = form.querySelector('.form-submit');
+  btn.innerText = 'Жөнөтүлүүдө...';
+  setTimeout(()=>{
+    success.classList.add('visible');
+    form.reset();
+    btn.innerText = 'Жөнөтүү';
+    setTimeout(()=> success.classList.remove('visible'), 4000);
+  }, 1000);
+});
+
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click', e=>{
+    const target = document.querySelector(a.getAttribute('href'));
+    if(target){ e.preventDefault(); target.scrollIntoView({behavior:'smooth'}); navLinks.classList.remove('open'); }
+  });
+});
+
+window.addEventListener('mousemove', e=>{
+  const mx = (e.clientX/window.innerWidth - .5) * 20;
+  const my = (e.clientY/window.innerHeight - .5) * 20;
+  const orb1 = document.querySelector('.orb-1');
+  const orb2 = document.querySelector('.orb-2');
+  if(orb1 && orb2){
+    orb1.style.transform = `translate(${mx*.6}px, ${my*.6}px)`;
+    orb2.style.transform = `translate(${mx*-.4}px, ${my*-.4}px)`;
+  }
+});
+</script>
+</body>
+</html>
